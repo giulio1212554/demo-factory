@@ -134,7 +134,7 @@ function mapPlaceResult(r: any, apiKey: string, fallback?: any): PlaceData {
     numero_recensioni: r.reviews || r.user_reviews_total || fallback?.reviews,
     foto: foto.slice(0, 6),
     recensioni,
-    servizi: [...new Set(servizi)].slice(0, 8),
+    servizi: Array.from(new Set(servizi)).slice(0, 8),
     place_id: r.place_id || fallback?.place_id,
     maps_url: r.link || (r.title
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.title || r.name || "")}&query_place_id=${r.place_id || ""}`
